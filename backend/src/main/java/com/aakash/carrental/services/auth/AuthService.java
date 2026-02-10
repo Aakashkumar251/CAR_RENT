@@ -1,12 +1,14 @@
 package com.aakash.carrental.services.auth;
 
+import com.aakash.carrental.dto.SignupRequest;
 import com.aakash.carrental.dto.UserDto;
-import com.aakash.carrental.dto.signupRequest;
 
+/**
+ * Authentication related business logic
+ */
 public interface AuthService {
 
-    UserDto createCustomer(signupRequest signuprequest);
-    boolean checkIfUsernameExists(String username);
+    UserDto registerCustomer(SignupRequest request);
 
-//    void hasCustomerWithEmail(String email);
+    boolean emailExists(String email);
 }

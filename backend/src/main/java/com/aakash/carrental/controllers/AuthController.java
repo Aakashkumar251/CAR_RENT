@@ -1,10 +1,8 @@
 package com.aakash.carrental.controllers;
 
+import com.aakash.carrental.dto.SignupRequest;
 import com.aakash.carrental.dto.UserDto;
-import com.aakash.carrental.dto.signupRequest;
-import com.aakash.carrental.repository.UserRepo;
 import com.aakash.carrental.services.auth.AuthService;
-import com.aakash.carrental.services.auth.AuthServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,17 +11,35 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
 public class AuthController {
+
     private final AuthService authService;
-    @PostMapping("/sign")
-    public ResponseEntity<?> signup(@RequestBody signupRequest signuprequest) {
-         if(authService.checkIfUsernameExists(signuprequest.getEmail()) )
-                return new ResponseEntity<>("already exisit", HttpStatus.NOT_ACCEPTABLE);
-        UserDto createCustomerDto= authService.createCustomer(signuprequest);
-      if(createCustomerDto==null)return new ResponseEntity<>("cutomer not created", HttpStatus.BAD_REQUEST);
-      return new ResponseEntity<>(createCustomerDto, HttpStatus.OK);
+
+    @PostMapping(
+            value = "/signup",
+            consumes = "application/json",
+            produces = "application/json"
+    )
+    public ResponseEntity<?> signup(@RequestBody SignupRequest request) {
+
+        // 1️⃣ Check if email already exists
+        if (authService.emailExists(request.getEmail())) {
+            return ResponseEntity
+                    .status(HttpStatus.BAD_REQUEST)
+                    .body(Map.of("message", "Email already registered"));
+        }
+
+        // 2️⃣ CALL SERVICE → THIS SAVES TO DB
+        UserDto userDto = authService.registerCustomer(request);
+
+        // 3️⃣ Return response
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(userDto);
     }
 }

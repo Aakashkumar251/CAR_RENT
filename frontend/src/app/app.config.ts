@@ -1,16 +1,16 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
-import { routes } from './app.routes';
-import { en_US, provideNzI18n } from 'ng-zorro-antd/i18n';
-import { registerLocaleData } from '@angular/common';
-import en from '@angular/common/locales/en';
+import { provideNzIcons } from 'ng-zorro-antd/icon';
+import { AntDesignOutline } from '@ant-design/icons-angular/icons';
 
-registerLocaleData(en);
+import { routes } from './app.routes';
+
+const icons = [AntDesignOutline];
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes), provideNzI18n(en_US)
+    provideRouter(routes),     // ✅ THIS WAS MISSING
+    provideNzIcons(icons)
   ]
 };

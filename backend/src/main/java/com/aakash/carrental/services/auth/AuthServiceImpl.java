@@ -1,33 +1,47 @@
 package com.aakash.carrental.services.auth;
 
+import com.aakash.carrental.dto.SignupRequest;
 import com.aakash.carrental.dto.UserDto;
-import com.aakash.carrental.dto.signupRequest;
 import com.aakash.carrental.entity.User;
 import com.aakash.carrental.enums.UserRole;
-import com.aakash.carrental.repository.UserRepo;
+import com.aakash.carrental.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+/**
+ * Handles user registration logic
+ */
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
-    private final UserRepo userRepo;
 
-    public UserDto createCustomer(signupRequest signuprequest){
-       User user=new User();
-       user.setEmail(signuprequest.getEmail());
-       user.setPassword(signuprequest.getPassword());
-       user.setName(signuprequest.getName());
-       user.setRole(UserRole.customer);
-       User createUser=userRepo.save(user);
-       UserDto userDto=new UserDto();
-       userDto.setId(createUser.getId());
+    private final UserRepository userRepository;
 
-        return userDto;
+    @Override
+    public UserDto registerCustomer(SignupRequest request) {
+
+        // Create new user entity
+        User user = new User();
+        user.setName(request.getName());
+        user.setEmail(request.getEmail());
+        user.setPassword(request.getPassword()); // will hash later
+        user.setRole(UserRole.CUSTOMER);
+
+        // Save to database
+        User savedUser = userRepository.save(user);
+
+        // Convert entity to DTO
+        UserDto dto = new UserDto();
+        dto.setId(savedUser.getId());
+        dto.setName(savedUser.getName());
+        dto.setEmail(savedUser.getEmail());
+        dto.setRole(savedUser.getRole());
+
+        return dto;
     }
 
     @Override
-    public boolean checkIfUsernameExists(String email) {
-        return userRepo.findByEmail(email).isPresent();
+    public boolean emailExists(String email) {
+        return userRepository.findByEmail(email).isPresent();
     }
 }

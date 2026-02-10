@@ -1,0 +1,60 @@
+/* HEADER CONTAINER */
+.main-header {
+  background: #001529;      /* Ant Design dark header */
+  padding: 0 32px;
+  height: 64px;
+  line-height: 64px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* TITLE / LOGO */
+.navbar-title a {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.navbar-title a:hover {
+  color: #40a9ff; /* Ant Design primary */
+}
+
+/* RIGHT SIDE LINKS */
+.nav-links {
+  display: flex;
+  gap: 12px;
+}
+
+/* BUTTON STYLE */
+.nav-links button[nz-button] {
+  color: #ffffff;
+  font-size: 14px;
+  padding: 0 12px;
+}
+
+/* ACTIVE ROUTE */
+.nav-links .active {
+  color: #40a9ff !important;
+  font-weight: 600;
+}
+
+/* HOVER EFFECT */
+.nav-links button[nz-button]:hover {
+  color: #40a9ff;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .main-header {
+    padding: 0 16px;
+  }
+
+  .navbar-title a {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    gap: 6px;
+  }
+}

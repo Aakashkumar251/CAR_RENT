@@ -1,1 +1,49 @@
-<p>signup works!</p>
+<div class="signup-container">
+  <nz-card class="signup-card" nzTitle="Create Account">
+    <form nz-form [formGroup]="signupForm" (ngSubmit)="submit()">
+
+      <!-- NAME -->
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Name is required">
+          <input nz-input placeholder="Name" formControlName="name" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- EMAIL -->
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Enter a valid email">
+          <input nz-input placeholder="Email" formControlName="email" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- PASSWORD -->
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Minimum 6 characters">
+          <input
+            nz-input
+            type="password"
+            placeholder="Password"
+            formControlName="password"
+          />
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- BUTTON -->
+      <button
+        nz-button
+        nzType="primary"
+        nzBlock
+        [disabled]="signupForm.invalid"
+      >
+        Sign Up
+      </button>
+
+      <!-- LOGIN LINK -->
+      <p class="login-text">
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+
+    </form>
+  </nz-card>
+</div>

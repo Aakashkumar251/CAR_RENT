@@ -1,0 +1,27 @@
+.signup-container {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f2f5;
+}
+
+.signup-card {
+  width: 380px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+button {
+  margin-top: 8px;
+}
+
+.login-text {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.login-text a {
+  color: #1890ff;
+  font-weight: 500;
+}
